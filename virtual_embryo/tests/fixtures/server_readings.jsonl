@@ -1,0 +1,63 @@
+{"board": "T2:heart:val_extrap", "headline": 48.9062, "skills": {"de_score": 47.1024, "de_direction": 51.7728, "mmd_u": 46.3757, "variogram": 49.0317, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 50.0192, "neighborhood_mmd": 50.2603}}
+{"board": "T2:heart:val_extrap", "headline": 53.0713, "skills": {"de_score": 47.1024, "de_direction": 51.7728, "mmd_u": 46.3757, "variogram": 49.0317, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 100.0, "neighborhood_mmd": 50.2603}}
+{"board": "T2:heart:val_extrap", "headline": 37.8904, "skills": {"de_score": 47.1024, "de_direction": 51.7728, "mmd_u": 49.0172, "variogram": 51.217, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 100.0, "neighborhood_mmd": 22.6779}}
+{"board": "T3:gata4", "headline": 43.4398, "skills": {"de_score": 36.3636, "de_direction": 50.4363, "severity_slope": 50.0, "mmd_u": 48.378, "variogram": 20.2031}}
+{"board": "T1:val", "headline": 46.6936, "skills": {"de_score": 37.855, "de_direction": 50.9939, "mmd_u": 48.7675, "variogram": 49.2555}}
+{"board": "T1:val", "headline": 47.3579, "skills": {"de_score": 42.164, "de_direction": 54.7692, "mmd_u": 45.8413, "variogram": 46.8611}}
+{"board": "T1:val", "headline": 49.4638, "skills": {"de_score": 42.8037, "de_direction": 56.6705, "mmd_u": 49.5607, "variogram": 48.6354}}
+{"board": "T1:val", "headline": 47.3116, "skills": {"de_score": 43.0475, "de_direction": 55.1245, "mmd_u": 44.8815, "variogram": 46.5208}}
+{"board": "T2:heart:val_extrap", "headline": 47.2142, "skills": {"de_score": 50.3878, "de_direction": 50.1441, "mmd_u": 36.2934, "variogram": 48.7857, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 100.0, "neighborhood_mmd": 42.2497}}
+{"board": "T2:heart:val_extrap", "headline": 52.2583, "skills": {"de_score": 49.242, "de_direction": 50.7421, "mmd_u": 43.272, "variogram": 51.6288, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 100.0, "neighborhood_mmd": 48.8178}}
+{"board": "T2:embryo:val_interp", "headline": 54.4844, "skills": {"de_score": 43.0906, "de_direction": 52.0072, "mmd_u": 49.7592, "variogram": 50.1993, "d2_shape": 51.9971, "occupancy_dice": 58.4206, "scale_log_ratio": 91.9365, "neighborhood_mmd": 53.002}}
+{"board": "T2:embryo:val_interp", "headline": 61.2754, "skills": {"de_score": 58.8898, "de_direction": 70.8719, "mmd_u": 66.5057, "variogram": 66.9532, "d2_shape": 49.5086, "occupancy_dice": 28.5847, "scale_log_ratio": 91.9365, "neighborhood_mmd": 56.8595}}
+{"board": "T2:embryo:val_interp", "headline": 64.3042, "skills": {"de_score": 56.9871, "de_direction": 70.6213, "mmd_u": 67.127, "variogram": 67.2963, "d2_shape": 51.9971, "occupancy_dice": 58.4206, "scale_log_ratio": 91.9365, "neighborhood_mmd": 58.7663}}
+{"board": "T1:val", "headline": 50.6147, "skills": {"de_score": 43.6289, "de_direction": 57.4201, "mmd_u": 51.2832, "variogram": 49.8375}}
+{"board": "T1:val", "headline": 51.0499, "skills": {"de_score": 44.6649, "de_direction": 57.2661, "mmd_u": 51.8178, "variogram": 50.1089}}
+{"board": "T3:gata4", "headline": 52.359, "skills": {"de_score": 50.0, "de_direction": 50.7074, "severity_slope": 50.0, "mmd_u": 59.9189, "variogram": 62.3984}}
+{"board": "T3:gata4", "headline": 54.0545, "skills": {"de_score": 50.0, "de_direction": 51.8184, "severity_slope": 50.0, "mmd_u": 65.9159, "variogram": 71.1251}}
+{"board": "T1:val", "headline": 51.1438, "skills": {"de_score": 47.58, "de_direction": 54.6026, "mmd_u": 51.1809, "variogram": 51.2195}}
+{"board": "T1:val", "headline": 53.3263, "skills": {"de_score": 48.3934, "de_direction": 57.6211, "mmd_u": 53.8858, "variogram": 53.2849}}
+{"board": "T1:val", "headline": 54.346, "skills": {"de_score": 48.7081, "de_direction": 59.3391, "mmd_u": 55.4293, "variogram": 53.5272}}
+{"board": "T1:val", "headline": 52.9496, "skills": {"de_score": 49.6714, "de_direction": 62.2763, "mmd_u": 52.9706, "variogram": 45.3576}}
+{"board": "T1:val", "headline": 53.9377, "skills": {"de_score": 50.1095, "de_direction": 57.9082, "mmd_u": 54.1794, "variogram": 53.3973}}
+{"board": "T1:val", "headline": 51.9568, "skills": {"de_score": 48.1867, "de_direction": 57.5288, "mmd_u": 51.9498, "variogram": 49.7151}}
+{"board": "T2:heart:val_extrap", "headline": 50.8162, "skills": {"de_score": 53.2775, "de_direction": 53.0583, "mmd_u": 40.138, "variogram": 45.9926, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 100.0, "neighborhood_mmd": 46.7295}}
+{"board": "T2:heart:val_extrap", "headline": 44.1191, "skills": {"de_score": 54.6214, "de_direction": 52.6051, "mmd_u": 31.5355, "variogram": 40.2889, "d2_shape": 44.7388, "occupancy_dice": 50.7084, "scale_log_ratio": 100.0, "neighborhood_mmd": 38.1359}}
+{"board": "T1:val", "headline": 55.9669, "skills": {"de_score": 49.1293, "de_direction": 63.2485, "mmd_u": 55.0533, "variogram": 56.7822}}
+{"board": "T1:val", "headline": 56.1499, "skills": {"de_score": 50.447, "de_direction": 65.0502, "mmd_u": 54.439, "variogram": 54.7194}}
+{"board": "T1:val", "headline": 54.7898, "skills": {"de_score": 50.447, "de_direction": 59.7203, "mmd_u": 55.4487, "variogram": 53.067}}
+{"board": "T1:val", "headline": 54.6937, "skills": {"de_score": 50.1095, "de_direction": 60.8659, "mmd_u": 55.5338, "variogram": 51.4486}}
+{"board": "T2:heart:val_extrap", "headline": 50.9639, "skills": {"de_score": 44.8273, "de_direction": 50.9193, "mmd_u": 43.8858, "variogram": 46.9228, "d2_shape": 53.6785, "occupancy_dice": 50.1606, "scale_log_ratio": 94.6604, "neighborhood_mmd": 47.7253}}
+{"board": "T2:heart:val_extrap", "headline": 49.7192, "skills": {"de_score": 44.8273, "de_direction": 51.0083, "mmd_u": 42.6825, "variogram": 44.9416, "d2_shape": 55.4409, "occupancy_dice": 49.297, "scale_log_ratio": 91.9548, "neighborhood_mmd": 46.456}}
+{"board": "T3:gata4", "headline": 41.7841, "skills": {"de_score": 32.7879, "de_direction": 47.984, "severity_slope": 50.0, "mmd_u": 37.7832, "variogram": 36.4716}}
+{"board": "T3:gata4", "headline": 40.8913, "skills": {"de_score": 32.0, "de_direction": 48.4339, "severity_slope": 50.0, "mmd_u": 34.6089, "variogram": 31.6224}}
+{"board": "T2:embryo:val_interp", "headline": 60.6878, "skills": {"de_score": 54.082, "de_direction": 68.9306, "mmd_u": 59.5175, "variogram": 60.0303, "d2_shape": 51.9971, "occupancy_dice": 58.4206, "scale_log_ratio": 91.9365, "neighborhood_mmd": 54.0708}}
+{"board": "T2:embryo:val_interp", "headline": 64.0499, "skills": {"de_score": 57.6075, "de_direction": 70.7137, "mmd_u": 70.0695, "variogram": 63.2467, "d2_shape": 51.9971, "occupancy_dice": 58.4206, "scale_log_ratio": 91.9365, "neighborhood_mmd": 57.2472}}
+{"board": "T2:embryo:val_interp", "headline": 61.7275, "skills": {"de_score": 55.207, "de_direction": 69.4308, "mmd_u": 63.1466, "variogram": 62.7434, "d2_shape": 51.9971, "occupancy_dice": 58.4206, "scale_log_ratio": 91.9365, "neighborhood_mmd": 54.1544}}
+{"board": "T3:gata4", "headline": 47.2275, "skills": {"de_score": 40.8167, "de_direction": 48.7043, "severity_slope": 50.0, "mmd_u": 51.614, "variogram": 51.4096}}
+{"board": "T3:gata4", "headline": 44.9305, "skills": {"de_score": 36.6982, "de_direction": 47.2871, "severity_slope": 50.0, "mmd_u": 48.4839, "variogram": 47.2654}}
+{"board": "T3:gata4", "headline": 44.9404, "skills": {"de_score": 36.6982, "de_direction": 47.2775, "severity_slope": 50.0, "mmd_u": 48.5978, "variogram": 47.2477}}
+{"board": "T3:gata4", "headline": 52.6564, "skills": {"de_score": 48.7799, "de_direction": 50.8217, "severity_slope": 50.0, "mmd_u": 62.6034, "variogram": 66.3078}}
+{"board": "T3:gata4", "headline": 48.9328, "skills": {"de_score": 43.9569, "de_direction": 54.0665, "severity_slope": 50.0, "mmd_u": 48.6588, "variogram": 48.6251}}
+{"board": "T2:embryo:val_interp", "headline": 64.4857, "skills": {"de_score": 56.9871, "de_direction": 70.6213, "mmd_u": 67.127, "variogram": 67.2963, "d2_shape": 52.6602, "occupancy_dice": 59.7858, "scale_log_ratio": 91.9365, "neighborhood_mmd": 58.8164}}
+{"board": "T1:val", "headline": 56.4139, "skills": {"de_direction": 64.0276, "de_score": 49.3441, "mmd_u": 55.9598, "variogram": 56.4151}}
+{"board": "T1:val", "headline": 55.6334, "skills": {"de_direction": 63.1322, "de_score": 48.9164, "mmd_u": 55.6972, "variogram": 54.5602}}
+{"board": "T1:val", "headline": 55.5912, "skills": {"de_direction": 62.9813, "de_score": 48.6018, "mmd_u": 55.3753, "variogram": 55.4144}}
+{"board": "T1:val", "headline": 57.5747, "skills": {"de_direction": 64.5876, "de_score": 50.333, "mmd_u": 58.153, "variogram": 56.9932}}
+{"board": "T2:embryo:val_interp", "headline": 64.4063, "skills": {"d2_shape": 53.0204, "de_direction": 70.6213, "de_score": 56.9871, "mmd_u": 67.127, "neighborhood_mmd": 58.8338, "occupancy_dice": 58.4206, "scale_log_ratio": 91.9365, "variogram": 67.2963}}
+{"board": "T3:gata4", "headline": 44.8811, "skills": {"de_direction": 45.9775, "de_score": 38.0952, "mmd_u": 47.7598, "severity_slope": 50.0, "variogram": 46.5868}}
+{"board": "T3:gata4", "headline": 52.8325, "skills": {"de_direction": 54.1615, "de_score": 44.9429, "mmd_u": 51.0113, "severity_slope": 62.9339, "variogram": 49.4299}}
+{"board": "T3:gata4", "headline": 55.5596, "skills": {"de_direction": 56.5047, "de_score": 51.9474, "mmd_u": 64.6924, "severity_slope": 50.0, "variogram": 69.8265}}
+{"board": "T3:gata4", "headline": 55.2837, "skills": {"de_direction": 55.5943, "de_score": 50.6317, "mmd_u": 67.3616, "severity_slope": 50.0, "variogram": 70.1533}}
+{"board": "T3:gata4", "headline": 53.4818, "skills": {"de_direction": 51.6852, "de_score": 48.7799, "mmd_u": 66.8246, "severity_slope": 50.0, "variogram": 67.5951}}
+{"board": "T3:gata4", "headline": 53.1033, "skills": {"de_direction": 52.0254, "de_score": 48.7799, "mmd_u": 64.3435, "severity_slope": 50.0, "variogram": 65.5224}}
+{"board": "T2:heart:val_extrap", "headline": 53.8147, "skills": {"d2_shape": 42.124, "de_direction": 50.6436, "de_score": 46.0996, "mmd_u": 49.9591, "neighborhood_mmd": 51.518, "occupancy_dice": 53.0738, "scale_log_ratio": 100.0, "variogram": 50.8192}}
+{"board": "T2:heart:val_extrap", "headline": 53.958, "skills": {"d2_shape": 49.25, "de_direction": 50.8566, "de_score": 46.4291, "mmd_u": 48.1102, "neighborhood_mmd": 50.7531, "occupancy_dice": 53.9742, "scale_log_ratio": 100.0, "variogram": 49.5717}}
+{"board": "T2:embryo:val_interp", "headline": 63.4398, "skills": {"d2_shape": 53.796, "de_direction": 69.7418, "de_score": 56.9871, "mmd_u": 67.1979, "neighborhood_mmd": 58.6403, "occupancy_dice": 48.7689, "scale_log_ratio": 91.9365, "variogram": 66.5051}}
+{"board": "T3:gata4", "headline": 55.0268, "skills": {"de_direction": 54.2505, "de_score": 51.2827, "mmd_u": 66.7527, "severity_slope": 50.0, "variogram": 69.6134}}
+{"board": "T2:embryo:val_interp", "headline": 63.8096, "skills": {"d2_shape": 54.1488, "de_direction": 70.4047, "de_score": 56.9871, "mmd_u": 66.3296, "neighborhood_mmd": 58.8043, "occupancy_dice": 52.7039, "scale_log_ratio": 91.9365, "variogram": 66.6935}}
+{"board": "T1:val", "headline": 56.824, "skills": {"de_direction": 64.6775, "de_score": 50.5585, "mmd_u": 55.6933, "variogram": 56.5349}}
+{"board": "T1:val", "headline": 56.2374, "skills": {"de_direction": 65.4598, "de_score": 50.447, "mmd_u": 55.4873, "variogram": 53.0726}}
+{"board": "T1:val", "headline": 56.425, "skills": {"de_direction": 65.0556, "de_score": 50.333, "mmd_u": 55.6894, "variogram": 54.3551}}
+{"board": "T1:val", "headline": 55.3527, "skills": {"de_direction": 65.6175, "de_score": 50.333, "mmd_u": 52.2777, "variogram": 53.4086}}
+{"board": "T2:heart:val_extrap", "headline": 48.9976, "skills": {"d2_shape": 45.9565, "de_direction": 49.8918, "de_score": 40.372, "mmd_u": 46.0611, "neighborhood_mmd": 46.022, "occupancy_dice": 52.6026, "scale_log_ratio": 98.787, "variogram": 41.6283}}

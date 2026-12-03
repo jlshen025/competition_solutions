@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+anndata
+scikit-learn
+veckit
+pytest
+jupyter
