@@ -147,6 +147,22 @@ blended per item on out-of-fold log score. The directory is the submitted archiv
 the two public checkpoints; `fetch_weights.py` downloads them from their pinned commits and checks
 their sha256.
 
+## Virtual Embryo Challenge 2026 (NeurIPS 2026) — community toolkit
+
+Spatial and single-cell prediction of mouse embryo development, three tasks scored by a weighted
+headline on virtualembryo.ai. Team **JLShen**.
+
+Unlike the entries above, this directory is not an entry's code: it is a toolkit and a tutorial for
+other participants.
+
+| directory | what it is |
+|---|---|
+| [`virtual_embryo`](virtual_embryo/) | `vetk`: board contracts, a pre-upload validator, the leaderboard headline computed locally (reproduces 63 of 63 server readings within 0.005), floor entries, depth measurement and thinning |
+| [`virtual_embryo/notebooks/tutorial_en.ipynb`](virtual_embryo/notebooks/tutorial_en.ipynb) | executed tutorial from the released data to a validated first submission, with a local proxy |
+| [`virtual_embryo/notebooks/tutorial_zh.ipynb`](virtual_embryo/notebooks/tutorial_zh.ipynb) | the same tutorial in Chinese |
+
+It contains no challenge data; get the data from the challenge site.
+
 ## License
 
 MIT — see `LICENSE`, and a copy in each entry directory.
