@@ -37,7 +37,8 @@ depends on the inference set. They live on backed-up storage because the working
 auto-purged scratch, and the last two additionally remove a dependency on a 2.4 GB scratch cache
 that the rebuild would otherwise have needed.
 
-The Pangu-Weather ONNX weights (2 × 1.13 GB, public release) are the only other binary input.
+The Pangu-Weather ONNX weights (2 × 1.13 GB, public release) are the only other binary input
+(`p2_rebuild_predictions.py --weights`, default `$CACHE_DIR/pangu`).
 
 ## 2. Deliverable 1 — `predictions.csv` (Task 1, forecast)
 

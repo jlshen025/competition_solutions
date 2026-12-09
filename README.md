@@ -8,8 +8,9 @@ A directory is the code archive as it was sent to that challenge's organizers, u
 verbatim unless its entry below says otherwise: its own `README.md` (method, environment, the
 exact commands that produced the submitted file, and the local validation protocol), `LICENSE`,
 requirements, and `code/`.
-No entry carries the absolute paths of the machines it ran on: data and output locations are
-environment variables, relative defaults or placeholders such as `<scratch>`.
+No entry carries the absolute paths of the machines it ran on or the names of the internal tooling
+that ran its jobs: data and output locations are environment variables (scripts write to
+`$OUTPUT_DIR`, default `.`), relative defaults or placeholders such as `<scratch>`.
 Start from the directory's README — this page is only an index.
 
 No challenge dataset is included or redistributable here; request the data from the organizers
