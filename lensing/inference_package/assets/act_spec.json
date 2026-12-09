@@ -1,0 +1,17 @@
+{
+ "arm": "+ 0.85 x w_c x mean(w_act x cnn_pca4, w_g8 x gram_pca8) -- the base CNN's internal activations read two ways (E470 moments + E478 Gram), sub 942028 = 0.71314",
+ "mult": 0.85,
+ "w_c": 1.0364200070263734,
+ "cnn_ckpt": "cnn.pt",
+ "taps": [5, 11, 17, 23, 29],
+ "band": "high",
+ "band_sigma": 12.0,
+ "band_sigma_lo": 0.0,
+ "members": [
+  {"kind": "moments", "model": "cnn_pca4_model.npz", "weight": 0.5017445107825195,
+   "asset_dir": "e469_actrobust_s0", "source_vector": "e466_actstream_s0/cnn_pca4_test.npy"},
+  {"kind": "gram", "model": "gram_pca8_model.npz", "weight": 0.24512777603199565,
+   "asset_dir": "e472_actgram_s0", "source_vector": "e472_actgram_s0/gram_pca8_test.npy"}
+ ],
+ "provenance": "members' models fit on 101x232 TRAINING maps (e469 moments, reproduces e466 at rho 1.0; e472 Gram, fixed seeded 32-ch projections saved as proj{j}); member weights = op_spread(best9 held-out null)/op_spread(member null) on 2424 held-out TRAINING maps (e474 w_train); w_c = op_spread(best9 null)/op_spread(mean of the w-scaled member nulls) (e474_gramfuse_s0 combos['act+g8'].w_c); mult 0.85 server-read at 0.71314 (942028)"
+}

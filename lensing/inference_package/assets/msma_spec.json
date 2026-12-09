@@ -1,0 +1,42 @@
+{
+ "arm": "k1s6 + 0.85 x w_train x msma(6.16M, 4 seeds, K=4 CPU-seeded draws, member-distinct)",
+ "weight": 0.26356155507940626,
+ "mult": 0.85,
+ "members": [
+  {
+   "ckpt": "msma_e395_msmacap_s0.pt",
+   "ref": "msma_e395_msmacap_s0_kd4o0_ref.npy",
+   "draws": 4,
+   "draw_offset": 0,
+   "asset_dir": "e447_kdpkg_s0/pkg"
+  },
+  {
+   "ckpt": "msma_e403_msmacap_s1.pt",
+   "ref": "msma_e403_msmacap_s1_kd4o4_ref.npy",
+   "draws": 4,
+   "draw_offset": 4,
+   "asset_dir": "e447_kdpkg_s0/pkg"
+  },
+  {
+   "ckpt": "msma_e403_msmacap_s2.pt",
+   "ref": "msma_e403_msmacap_s2_kd4o8_ref.npy",
+   "draws": 4,
+   "draw_offset": 8,
+   "asset_dir": "e447_kdpkg_s0/pkg"
+  },
+  {
+   "ckpt": "msma_e403_msmacap_s3.pt",
+   "ref": "msma_e403_msmacap_s3_kd4o12_ref.npy",
+   "draws": 4,
+   "draw_offset": 12,
+   "asset_dir": "e447_kdpkg_s0/pkg"
+  }
+ ],
+ "source_runs": [
+  "e440_msmakd4_s0/k4",
+  "e444_msmakd4_off4_s1/k4",
+  "e444_msmakd4_off8_s2/k4",
+  "e444_msmakd4_off12_s3/k4"
+ ],
+ "provenance": "E445 kdo stream; weight = e445_kdscreen_s0 fuse_report w_train (op_spread on 2424 held-out InD maps); refs = each run's k4/ref_feat.npy"
+}

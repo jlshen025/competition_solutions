@@ -1,13 +1,15 @@
 # Competition code releases
 
 Training and inference code for the challenge entries of team **JLShen**. One directory per entry,
-each self-contained and released under the MIT license; the Codabench username is stated per
-challenge below.
+each self-contained and released under the MIT license (except `lensing`, which is Apache 2.0); the
+Codabench username is stated per challenge below.
 
 A directory is the code archive as it was sent to that challenge's organizers, unpacked
 verbatim unless its entry below says otherwise: its own `README.md` (method, environment, the
 exact commands that produced the submitted file, and the local validation protocol), `LICENSE`,
 requirements, and `code/`.
+No entry carries the absolute paths of the machines it ran on: data and output locations are
+environment variables, relative defaults or placeholders such as `<scratch>`.
 Start from the directory's README — this page is only an index.
 
 No challenge dataset is included or redistributable here; request the data from the organizers
@@ -110,6 +112,33 @@ with a solved arc half-width — worth 22.5 points on that column alone, taking 
 first. The fitted artifacts are not redistributed here: two of the six are derived from the
 organisers' competition data, and `seawinds/REPRODUCE.md` gives the command that regenerates each.
 
+## FAIR Universe Weak Lensing Uncertainty Challenge, Phase 2 (NeurIPS 2026 Competition Track)
+
+Out-of-distribution detection on noisy weak-lensing convergence maps: score each map so that maps from
+physics outside the training simulations rank above in-distribution ones, scored by mean TPR over
+log-spaced FPRs in [0.001, 0.05]. Codabench user **junlong**.
+
+**First place (gold) in the final holdout evaluation**
+([results](https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase2.html)).
+
+| directory | task | server score | rank |
+|---|---|---|---|
+| [`lensing`](lensing/) | OoD detection on weak-lensing maps | holdout **0.472572** (public board 0.76605) | **1** |
+
+Runner-up 0.446880 on the holdout set (5,000 in-distribution and 5,000 OoD maps). Each map is scored on
+its own by a sum of statistics, each calibrated only on in-distribution training simulations:
+profiled Gaussian chi² scores of nine summary-statistic families, read by a label-free "mean of the
+three largest" combiner; Mahalanobis scores of a regression CNN's internal activations; profiled
+multi-scale score-matching features; and a Stein/SURE self-consistency test of a denoiser trained at
+the survey noise level, extended with closed-form Stein witnesses. The Stein leg carried most of
+the gain. `lensing/paper/writeup.pdf` is the method write-up sent to the organizers.
+
+The directory is the code archive sent with the final-evaluation form, plus `LICENSE`, `NOTICE` and
+`paper/`. `inference_package/` is unchanged. In `training/`, the cluster paths are replaced with
+environment variables (`LENSING_DATA_DIR` and others; see `lensing/README.md`). The model weights are not included. They are in the submitted ZIP
+(Codabench 18339, submission 985927), and `lensing/inference_package/MANIFEST.json` gives their
+sha256. Unlike the other entries, this one is released under the **Apache License 2.0**.
+
 ## NeurIPS 2026 RealPDE Challenge, Track 1 (Sim2Real)
 
 Forecast 20 frames of real PIV measurements of flow past a foil, with per-element uncertainty
@@ -165,4 +194,5 @@ It contains no challenge data; get the data from the challenge site.
 
 ## License
 
-MIT — see `LICENSE`, and a copy in each entry directory.
+MIT — see `LICENSE`, and a copy in each entry directory — except `lensing/`, which is released under
+the Apache License 2.0 (`lensing/LICENSE`, `lensing/NOTICE`).

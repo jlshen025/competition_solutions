@@ -1,0 +1,946 @@
+{
+ "arm": "base + lambda * LIFT * hull_flag + 0.85 * 0.26356155507940626 * msma + 0.85 * 1.0364200070263734 * act + 0.85 * 1.0 * stein",
+ "msma_leg": {
+  "arm": "k1s6 + 0.85 x w_train x msma(6.16M, 4 seeds, K=4 CPU-seeded draws, member-distinct)",
+  "weight": 0.26356155507940626,
+  "mult": 0.85,
+  "members": [
+   {
+    "ckpt": "msma_e395_msmacap_s0.pt",
+    "ref": "msma_e395_msmacap_s0_kd4o0_ref.npy",
+    "draws": 4,
+    "draw_offset": 0,
+    "asset_dir": "e447_kdpkg_s0/pkg"
+   },
+   {
+    "ckpt": "msma_e403_msmacap_s1.pt",
+    "ref": "msma_e403_msmacap_s1_kd4o4_ref.npy",
+    "draws": 4,
+    "draw_offset": 4,
+    "asset_dir": "e447_kdpkg_s0/pkg"
+   },
+   {
+    "ckpt": "msma_e403_msmacap_s2.pt",
+    "ref": "msma_e403_msmacap_s2_kd4o8_ref.npy",
+    "draws": 4,
+    "draw_offset": 8,
+    "asset_dir": "e447_kdpkg_s0/pkg"
+   },
+   {
+    "ckpt": "msma_e403_msmacap_s3.pt",
+    "ref": "msma_e403_msmacap_s3_kd4o12_ref.npy",
+    "draws": 4,
+    "draw_offset": 12,
+    "asset_dir": "e447_kdpkg_s0/pkg"
+   }
+  ],
+  "source_runs": [
+   "e440_msmakd4_s0/k4",
+   "e444_msmakd4_off4_s1/k4",
+   "e444_msmakd4_off8_s2/k4",
+   "e444_msmakd4_off12_s3/k4"
+  ],
+  "provenance": "E445 kdo stream; weight = e445_kdscreen_s0 fuse_report w_train (op_spread on 2424 held-out InD maps); refs = each run's k4/ref_feat.npy"
+ },
+ "act_leg": {
+  "arm": "+ 0.85 x w_c x mean(w_act x cnn_pca4, w_g8 x gram_pca8) -- the base CNN's internal activations read two ways (E470 moments + E478 Gram), sub 942028 = 0.71314",
+  "mult": 0.85,
+  "w_c": 1.0364200070263734,
+  "cnn_ckpt": "cnn.pt",
+  "taps": [
+   5,
+   11,
+   17,
+   23,
+   29
+  ],
+  "band": "high",
+  "band_sigma": 12.0,
+  "band_sigma_lo": 0.0,
+  "members": [
+   {
+    "kind": "moments",
+    "model": "cnn_pca4_model.npz",
+    "weight": 0.5017445107825195,
+    "asset_dir": "e469_actrobust_s0",
+    "source_vector": "e466_actstream_s0/cnn_pca4_test.npy"
+   },
+   {
+    "kind": "gram",
+    "model": "gram_pca8_model.npz",
+    "weight": 0.24512777603199565,
+    "asset_dir": "e472_actgram_s0",
+    "source_vector": "e472_actgram_s0/gram_pca8_test.npy"
+   }
+  ],
+  "provenance": "members' models fit on 101x232 TRAINING maps (e469 moments, reproduces e466 at rho 1.0; e472 Gram, fixed seeded 32-ch projections saved as proj{j}); member weights = op_spread(best9 held-out null)/op_spread(member null) on 2424 held-out TRAINING maps (e474 w_train); w_c = op_spread(best9 null)/op_spread(mean of the w-scaled member nulls) (e474_gramfuse_s0 combos['act+g8'].w_c); mult 0.85 server-read at 0.71314 (942028)"
+ },
+ "stein_leg": {
+  "arm": "stein band+edge L050 + witness add-ons zx_cf:1.0+zwj:0.5 (xw = cross-scale quadratic witnesses) under one dose c_wit(0.594113), 1 member ['stein_e535_spec_p1_e20_raw.pt']",
+  "stat": "c*(a_g*w_zg*|Zbar_tot-mu|/sd + a_b*w_b1*||(Zbar_b-band_mean)@band_L|| + a_e*w_e*||(Zbar_e-edge_mean)@edge_L||) (member-mean features; bands then edge-distance bins)",
+  "members": [
+   "stein_e535_spec_p1_e20_raw.pt"
+  ],
+  "nprobe": 6,
+  "delta": 0.01,
+  "mu": 0.00012512997126491648,
+  "sd": 0.0025690235141731126,
+  "weight": 1.0,
+  "mult": 0.85,
+  "band": {
+   "kedges": [
+    0.03,
+    0.06,
+    0.12,
+    0.2,
+    0.3
+   ],
+   "band_mean": [
+    5.0543130640349254e-05,
+    9.193957535681649e-05,
+    0.0001019764278404372,
+    3.238310058858795e-05,
+    7.303718464089571e-06,
+    -0.00015901598162532547
+   ],
+   "band_L": [
+    [
+     15725.095559653593,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -742.8069291461112,
+     5813.747199967104,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     95.06108012800766,
+     159.99528878724178,
+     2347.3249913405916,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     104.48857835301843,
+     168.80201270483428,
+     208.0753446785019,
+     1250.6849292770842,
+     0.0,
+     0.0
+    ],
+    [
+     45.34591888195159,
+     86.0081652693872,
+     118.14555754025132,
+     104.73612396928782,
+     769.9805858715306,
+     0.0
+    ],
+    [
+     22.993703155961455,
+     46.764897935661914,
+     75.83870703393846,
+     85.88110376602404,
+     78.6491916340834,
+     375.78154785074787
+    ]
+   ],
+   "w_zg": 17.55659466720348,
+   "w_b1": 22.302596150200504,
+   "share": 0.5
+  },
+  "source": "e617: base package/cand_edgeL050/stein_spec.json; witness blocks from e615_crosswit_feats_spe20_s0 / e598_steinnlw_feats_spe20_s0 / e595_steindil_feats_spe20_s0 ref TRAINING features; w and c_wit from e615_crosswit_agg2_spe20_s0 arm zx_cf1000_zwj0500",
+  "edge": {
+   "edges": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "edge_mean": [
+    8.272053796157681e-05,
+    -6.257466282964226e-05,
+    6.490134918094824e-05,
+    3.6291211234975375e-05,
+    3.7915357171823157e-06
+   ],
+   "edge_L": [
+    [
+     878.2462072047621,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     13.30914824985575,
+     679.4686339506804,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     30.2384843080042,
+     126.42207646583869,
+     537.0889616310764,
+     0.0,
+     0.0
+    ],
+    [
+     28.117727398264712,
+     117.90216360811783,
+     141.85214656283065,
+     578.8087879550874,
+     0.0
+    ],
+    [
+     63.77827648080627,
+     125.04414782712688,
+     143.39183600040138,
+     119.15739503455748,
+     2064.8286765981143
+    ]
+   ],
+   "w_e": 23.10022820310685,
+   "a": [
+    0.25,
+    0.5,
+    0.25
+   ],
+   "c": 1.0569063353146217
+  },
+  "wit": {
+   "c": 0.5941125303810785,
+   "terms": [
+    {
+     "stream": "zx_cf",
+     "kind": "xw",
+     "cols": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "mean": [
+      0.00110365542755018,
+      0.0010607413204064648,
+      0.0007433491463538505,
+      0.0010637826058270598,
+      0.00036682816834305866,
+      -0.0005975739653337745
+     ],
+     "L": [
+      [
+       363.1247849254625,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       -446.1350970490886,
+       329.3540871282124,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       150.14688078775046,
+       -213.06381942348796,
+       117.74442884171602,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       32.58489808031828,
+       -166.7736985393915,
+       49.62886051990849,
+       382.5813069774271,
+       0.0,
+       0.0
+      ],
+      [
+       -36.903300070321094,
+       139.54647629456275,
+       -135.0178017035195,
+       -367.58089865184365,
+       227.5581651121481,
+       0.0
+      ],
+      [
+       12.336639468326107,
+       -9.47308349570456,
+       50.07765865453049,
+       66.81204324326416,
+       -130.83152440991313,
+       92.1630825704412
+      ]
+     ],
+     "w": 13.439673991026172,
+     "a": 1.0
+    },
+    {
+     "stream": "zwj",
+     "kind": "dil",
+     "cols": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "mean": [
+      0.0030150012398541984,
+      0.008609009774814541,
+      0.0340691844048935,
+      0.08047942303948562,
+      0.15689766468096478,
+      0.7171999152243967,
+      0.09641452180414903,
+      0.21617857691211997,
+      0.37490529580016724,
+      0.29368117948016675,
+      0.019090624367806595
+     ],
+     "L": [
+      [
+       6514283.834081705,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       6514281.482525264,
+       4916.553893928175,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       6514281.655333025,
+       3234.25183383437,
+       2606.8557581987757,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       6514281.621634104,
+       3262.004264315861,
+       1816.2532792217678,
+       1576.2088634052154,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       6514281.585651388,
+       3265.9712325864803,
+       1838.5562446540605,
+       1085.8176441415872,
+       1116.8963810690057,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       6514281.56854409,
+       3267.6101029380156,
+       1855.0182397375709,
+       1142.619942357643,
+       775.3600818934337,
+       665.845531480096,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       -6514281.562665808,
+       -3255.1402281177916,
+       -1843.9487407136578,
+       -1150.5133901220797,
+       -827.964937475452,
+       -627.28978225613,
+       783.3159942160254,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       -6514281.554774939,
+       -3269.793169127203,
+       -1851.6019148574214,
+       -1164.63883470902,
+       -835.5812698281651,
+       -578.3995437248818,
+       39.47127317917589,
+       635.5880874074142,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       -6514281.558683121,
+       -3258.104220406474,
+       -1861.7932244131443,
+       -1168.4199154833516,
+       -838.1338939023128,
+       -575.8618126291478,
+       49.12257640106842,
+       144.52927518339897,
+       504.26594698603793,
+       0.0,
+       0.0
+      ],
+      [
+       -6514281.556063039,
+       -3263.086949089553,
+       -1857.0415957874186,
+       -1174.1179610315426,
+       -835.0885094416477,
+       -577.3768191734738,
+       45.56743909478298,
+       135.42290098219573,
+       154.60208407166357,
+       536.9258299741581,
+       0.0
+      ],
+      [
+       -6514281.503801312,
+       -3280.6208350515594,
+       -1836.5449885910339,
+       -1177.553689048466,
+       -843.539653955369,
+       -595.0118144808614,
+       84.51582777269557,
+       138.91495761617554,
+       152.0823372227246,
+       122.9478598163494,
+       1893.1968098093582
+      ]
+     ],
+     "w": 26.1631942940235,
+     "a": 0.5
+    }
+   ],
+   "nlw_phis": [],
+   "nlw_sigs": [
+    0.0,
+    1.0,
+    2.0,
+    4.0
+   ]
+  }
+ },
+ "lambda": 2.0,
+ "lift_best9_base": 38.48973278563903,
+ "entry": "python run_package.py --maps MAPS.npy --out OUT_DIR",
+ "entry_in_source_tree": "see README 'Run it' (the bundle is self-contained)",
+ "input": "MAPS.npy  float16/float32 (N, 132019) -- survey pixels flattened under the mask",
+ "output": "OUT_DIR/ood_scores.npy  (N,) float64, higher = more OoD; OUT_DIR/result.json  {\"ood_scores\": [...]} in the public phase's schema",
+ "external_inputs": "NONE beyond --maps. The survey mask ships in assets/ and is the only data-root file any extractor leg reads; JP_PDPS_TEST_ONLY removes pdps2's training leg, which previously demanded an undeclared 6.8 GB training array the deploy path never consumed.",
+ "assets": [
+  {
+   "role": "COMPLIANT base store (10-07): training-defined label-free weights x null scale, lift; no public-test vector",
+   "path": "runs/e725_combassets_s0/eq9_top3/best9_model.npz",
+   "exists": true,
+   "bytes": 40237368,
+   "sha256": "89e0402892425c67a75919d14f3c58c30592883142edbd5ff2c7120e136e590b"
+  },
+  {
+   "role": "COMPLIANT hull hinge (10-07): training-extreme rules filtered on Phase-1 TRAINING fields only, lambda, lift, SIG, edge scale ratios",
+   "path": "runs/e725_combassets_s0/eq9_top3/hinge_deploy.json",
+   "exists": true,
+   "bytes": 960,
+   "sha256": "cc3eacba1252112db9199923684df63875c01586d87c3034e02bf24a0e280673"
+  },
+  {
+   "role": "CNN checkpoint for the 64-d embedding (band=high, sigma=12.0)",
+   "path": "scripts/results/cnnband_high12_w32_e12_s0/cnn.pt",
+   "exists": true,
+   "bytes": 10044343,
+   "sha256": "d4a0f8b0e2ffcfabda13fc1f17c995fa09b7e8015e2f0f953a0c58689f6f3062"
+  },
+  {
+   "role": "features2 reference sigma (5 cosmologies x 32 TRAIN maps)",
+   "path": "scripts/results/feat2_extract_s0/sigma_ref_features2.json",
+   "exists": true,
+   "bytes": 361,
+   "sha256": "14ad867989ae79e8a72ee9e19d105265df74ec44a0f643b56f26d3c66e5dfb1e"
+  },
+  {
+   "role": "survey mask (1424x176 bool, sum == 132019) -- organizer-supplied, ABSOLUTE path",
+   "path": "/data/lensing/WIDE12H_bin2_2arcmin_mask.npy",
+   "exists": true,
+   "bytes": 250752,
+   "sha256": "ffe44ff93ad3122488fb18882dd457f337dc90c4e31306f50c4bb77aa8822da6"
+  },
+  {
+   "role": "msma leg spec: weight (training-derived), mult, members (E411/E412)",
+   "path": "scripts/package/msma_spec.json",
+   "exists": true,
+   "bytes": 1118,
+   "sha256": "c17d4956688d928cf0da2ebfa1a56bc7c7c27b746d0c232ece3e87047adb6f18"
+  },
+  {
+   "role": "msma member ckpt -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e395_msmacap_s0.pt",
+   "exists": true,
+   "bytes": 24662097,
+   "sha256": "23b0bb590fa318ff4546415ce295dfd32044b020c195d883ac4e32f2954359a3"
+  },
+  {
+   "role": "msma member ref -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e395_msmacap_s0_kd4o0_ref.npy",
+   "exists": true,
+   "bytes": 5342624,
+   "sha256": "b8811d81569549ea490432722e43b9f96416cb360bcb56e5b4e567b99c37dcad"
+  },
+  {
+   "role": "msma member ckpt -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e403_msmacap_s1.pt",
+   "exists": true,
+   "bytes": 24662097,
+   "sha256": "cf125b2c400b90e69a733daacd630ffef6db4c9ee02bbec0a07d43a2432dd3f9"
+  },
+  {
+   "role": "msma member ref -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e403_msmacap_s1_kd4o4_ref.npy",
+   "exists": true,
+   "bytes": 5342624,
+   "sha256": "81ddd54de560b449b34cb378bfd3cfae8b46dde0698d81452d77542ee4d44ed0"
+  },
+  {
+   "role": "msma member ckpt -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e403_msmacap_s2.pt",
+   "exists": true,
+   "bytes": 24662097,
+   "sha256": "4132fcb67f96318893fc27612f2b0ef58a11d9327482bf27bb5cb4f0ca39103f"
+  },
+  {
+   "role": "msma member ref -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e403_msmacap_s2_kd4o8_ref.npy",
+   "exists": true,
+   "bytes": 5342624,
+   "sha256": "1831e118acc6a0d8e566d00b8be299f9d296b2496b90b8b8b93db243efc9503d"
+  },
+  {
+   "role": "msma member ckpt -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e403_msmacap_s3.pt",
+   "exists": true,
+   "bytes": 24662097,
+   "sha256": "9b71f1f2232e9869d65ac80ca458aecb93f70af0302b9976016c05b5129e0b23"
+  },
+  {
+   "role": "msma member ref -- rebuilt + gated from raw maps in E412",
+   "path": "scripts/results/e447_kdpkg_s0/pkg/msma_e403_msmacap_s3_kd4o12_ref.npy",
+   "exists": true,
+   "bytes": 5342624,
+   "sha256": "3b82d34e51c30803fcb9f00d2069ee4aecf07b0c628a18611f4dfad140b3821a"
+  },
+  {
+   "role": "act leg spec: weight (training-derived), mult, CNN taps, band (E470)",
+   "path": "scripts/package/act_spec.json",
+   "exists": true,
+   "bytes": 1137,
+   "sha256": "cdb6e4ef138dd38eacaed2622c978a695e213daa3d71b859dc5542330a187271"
+  },
+  {
+   "role": "act leg readout model (moments): per-stage PCA + per-cosmology Gaussians, fit on 101x232 TRAINING maps",
+   "path": "scripts/results/e469_actrobust_s0/cnn_pca4_model.npz",
+   "exists": true,
+   "bytes": 323114,
+   "sha256": "4eed65ee65b2aa3f1303e8ee940564b7e5830cea1eaad7b118bc25faf512c5cc"
+  },
+  {
+   "role": "act leg readout model (gram): per-stage PCA + per-cosmology Gaussians, fit on 101x232 TRAINING maps",
+   "path": "scripts/results/e472_actgram_s0/gram_pca8_model.npz",
+   "exists": true,
+   "bytes": 1249967,
+   "sha256": "599adbf7b5e85b09331df5215b82b51a5530e25c477933c6ccdefb490964c0f6"
+  },
+  {
+   "role": "Stein-only score net stein_e535_spec_p1_e20_raw.pt (e389_msma.ScoreNet checkpoint; see stein_spec.json)",
+   "path": "scripts/package/stein_members/stein_e535_spec_p1_e20_raw.pt",
+   "exists": true,
+   "bytes": 24665441,
+   "sha256": "1f3595a980368de6eb703302d71dbc1cef3cd398ebaa9f663126a5554730c831"
+  },
+  {
+   "role": "Stein leg spec: frozen TRAINING mu/sd of Z = (||eps_hat||^2 - tr J)/P, weight (training-derived), mult, members, nprobe, delta (E531/E537)",
+   "path": "scripts/package/cand_xcf10j05/stein_spec.json",
+   "exists": true,
+   "bytes": 6920,
+   "sha256": "1d21ffeb698f209e78cd53ddc9b2017317eb96c94cac000bafb92644909d1c2b"
+  },
+  {
+   "role": "runtime tier msma1 spec: 1 msma member at its own training-derived weight (E454 fallback)",
+   "path": "scripts/package/tiers/msma_spec_msma1.json",
+   "exists": true,
+   "bytes": 685,
+   "sha256": "ab421f3e8ab6deec81c8651abf68c68713f8a4764327116ea9ea1e2f980953cb"
+  }
+ ],
+ "code": [
+  {
+   "path": "scripts/actdeploy.py",
+   "sha256": "8787a489b7187219965cb27029227a74a389d1250d5e08ae3353cf85efed2a22",
+   "bytes": 19562
+  },
+  {
+   "path": "scripts/anisoscreen.py",
+   "sha256": "a2eb336a718864208086b2738a1e9e947f997bb8b78debb2f7f0d9363a838305",
+   "bytes": 8262
+  },
+  {
+   "path": "scripts/bandpass.py",
+   "sha256": "b1bbcc7829ad22a2e7cb26ab74f07bf33f8159107911dc60487aa9e9f197f7c5",
+   "bytes": 7150
+  },
+  {
+   "path": "scripts/basedeploy.py",
+   "sha256": "1754289f5d70e6f3b3270c79f973d9c281400592a956db4c3eaffde8bda61520",
+   "bytes": 12175
+  },
+  {
+   "path": "scripts/best9deploy.py",
+   "sha256": "07b037752bf10dbdaa519e2ad9b969d057c3cbb4286b3e0c6969702c39c51410",
+   "bytes": 13967
+  },
+  {
+   "path": "scripts/deadcols.py",
+   "sha256": "5f6e0af251a58c75fb2459a038c630c54ecd30ef395ba5095a3f58221a16cd18",
+   "bytes": 2966
+  },
+  {
+   "path": "scripts/deployall.py",
+   "sha256": "a808d9bcf3b5459daa7fcb22cf993a3a634cc2e15a19684dcf5aca6d91149f79",
+   "bytes": 34682
+  },
+  {
+   "path": "scripts/detmode.py",
+   "sha256": "27a8eff83d67956e0bf0a06f503755b00e24b2cda68fd647c7a4b4938ad6991f",
+   "bytes": 1257
+  },
+  {
+   "path": "scripts/e266.py",
+   "sha256": "c73896b063143d134bfb20b51d84cc6970d55477e4d742790e6122eb5745d407",
+   "bytes": 10703
+  },
+  {
+   "path": "scripts/e309_blindspot.py",
+   "sha256": "1dea7a155cf13db2c12e93c0077cd7ad29195173f53d2d1655289b7414492876",
+   "bytes": 18081
+  },
+  {
+   "path": "scripts/e389_msma.py",
+   "sha256": "00fa8e463982978653953f0de07c72c6848f8c927a9b3746e8a828d52c468e1b",
+   "bytes": 22060
+  },
+  {
+   "path": "scripts/edgescreen.py",
+   "sha256": "757a27fc63301e4d5c65839169bb809ea7d2a2051aa5153fdc19de566b28ce53",
+   "bytes": 8884
+  },
+  {
+   "path": "scripts/embed_cnn.py",
+   "sha256": "c69bb7ee6003f04356a5849c0886e0d0368aff3a45bb5a2137973db0710dd423",
+   "bytes": 9004
+  },
+  {
+   "path": "scripts/features.py",
+   "sha256": "1caa6dbc542ab4f60255a489137c6caea64aa5dd106ed853878d79238e32b440",
+   "bytes": 10401
+  },
+  {
+   "path": "scripts/features2.py",
+   "sha256": "2df8b5ca64afb633b4f2ab486862e5e1267633f9dfe2d54ee7296610901a9439",
+   "bytes": 12975
+  },
+  {
+   "path": "scripts/hingedeploy.py",
+   "sha256": "22ea62d5ffbdf2eef4038095c28c961e505bc30ad6954c095e7407b48e7f0cf0",
+   "bytes": 10675
+  },
+  {
+   "path": "scripts/mkslice.py",
+   "sha256": "f795d44a04de7df270da2a0eb130e19044e1058f74360f1282ede8779f76adc3",
+   "bytes": 814
+  },
+  {
+   "path": "scripts/msmadeploy.py",
+   "sha256": "2c2cfb99ba2aea3fd724188dedd5bebc65988d1e5367cec5d6a7a87f16a2ec09",
+   "bytes": 5135
+  },
+  {
+   "path": "scripts/msmakd.py",
+   "sha256": "69f463940928efdf08b904ea54b08a647aee6a42368fc88679b43ea9b1eb9d8d",
+   "bytes": 5176
+  },
+  {
+   "path": "scripts/pdps2.py",
+   "sha256": "a8b1fbb249e4a3cf02be1404067a6f8b220667f9da69e6dbef3007376dac23c9",
+   "bytes": 9314
+  },
+  {
+   "path": "scripts/perturb.py",
+   "sha256": "e3c89649164226d69920feb4ebe341cc5d3338b3e7b828fa0b07a8901b33084d",
+   "bytes": 6014
+  },
+  {
+   "path": "scripts/scattering.py",
+   "sha256": "669acf55f009f2eb8e58626974a7c37b17eda0246bf8830da50f7ea4f143c444",
+   "bytes": 9924
+  },
+  {
+   "path": "scripts/sharednoise.py",
+   "sha256": "49720900deca54c367a31dac4d66c87726064c074897e1eb9e930001c516e2b3",
+   "bytes": 1900
+  },
+  {
+   "path": "scripts/statscreen.py",
+   "sha256": "7af858330bccbd38a87ad976921bcf934684bef352c0175a1a9209be6f984afb",
+   "bytes": 11035
+  },
+  {
+   "path": "scripts/steinband.py",
+   "sha256": "aab65530ac6cecca95d5f614dc11cecbbdd0b58a688b0c971a16f1cc64cb1c85",
+   "bytes": 5373
+  },
+  {
+   "path": "scripts/steinbandedge.py",
+   "sha256": "e7e6bc727b91047e5caf835741cb89d1d8983d90390a1a190f158ae65f32ca74",
+   "bytes": 5496
+  },
+  {
+   "path": "scripts/steincoarse.py",
+   "sha256": "792b0fef54972c4076debfd47bb8be266ac70532213d0d4e2cd8af04fad7c8fa",
+   "bytes": 3907
+  },
+  {
+   "path": "scripts/steindeploy.py",
+   "sha256": "1037bf8e2fc036f1eb0bbb2d751a62fda781bc9cc9dab695d49952713eca0aef",
+   "bytes": 5594
+  },
+  {
+   "path": "scripts/steindil.py",
+   "sha256": "604f58538483d5e2be532c6a0585270223964b2871231bb2bdd262be54cd8462",
+   "bytes": 5091
+  },
+  {
+   "path": "scripts/steinedge.py",
+   "sha256": "b6a642592a10802173404a82a70f76811e22c06f9d35c839098c6e0b21d01c03",
+   "bytes": 5066
+  },
+  {
+   "path": "scripts/steinnlw.py",
+   "sha256": "5a47e9f8535299a297bf4aee95a5926f31957b8fc2646cbff35425d0e3c679ea",
+   "bytes": 4045
+  },
+  {
+   "path": "scripts/steinpfw.py",
+   "sha256": "390e95dde3aef291d4b33cf3b8d2fb4d4fc38dd9028439355b8fbc6e039ec7be",
+   "bytes": 2248
+  },
+  {
+   "path": "scripts/steintheta.py",
+   "sha256": "95faf90693d84fd6a9757be063b38ba0abdbe245e2297f9ca1bb80d1cf22f1da",
+   "bytes": 4472
+  },
+  {
+   "path": "scripts/steinwit.py",
+   "sha256": "b0e41800bc87ee08ca0a516a532d894338c034aae563cc6b2147573bb5723146",
+   "bytes": 6174
+  },
+  {
+   "path": "scripts/steinxw.py",
+   "sha256": "5e7d56af35149a7215b60d0ce3e18cec7c02d5fc7571bdbb591498cd942ec544",
+   "bytes": 4164
+  },
+  {
+   "path": "scripts/tailfeat.py",
+   "sha256": "61785ca551b22c60efba50349182235b01b5ca1812d20f9bf183e1c770478e89",
+   "bytes": 6732
+  },
+  {
+   "path": "scripts/tailord.py",
+   "sha256": "6d78fbd201ca1ff0d4997e857228e24a41b9dd7d5ef3f1615535b6b281a080bd",
+   "bytes": 4861
+  },
+  {
+   "path": "scripts/testmaps.py",
+   "sha256": "8115bfa50239a1a0e1af3cb85f1e259dabe1bc19b22d4d5640ae04bb71909307",
+   "bytes": 2163
+  },
+  {
+   "path": "scripts/train_cnn.py",
+   "sha256": "64ff9705a9063b0a5406cb3be259456fd588462b338767d984c837211424d940",
+   "bytes": 12664
+  }
+ ],
+ "code_closure": {
+  "entry_modules": [
+   "deployall"
+  ],
+  "extra": [
+   "mkslice.py",
+   "statscreen.py"
+  ],
+  "derived_by": "scripts/pkgclosure.py (imports at any depth + subprocess argv .py targets), asserted complete at package time"
+ },
+ "runtime_tiers": {
+  "_note": "Public-phase server score of each runtime tier's OWN output (null = not yet server-read) and runtimes per 10,000 maps. Filled by hand from ledger rows / submission ids; mkpackage renders it into the bundle README. Rebuilt 10-05 for the FLIP-STABILITY build (cand_xcf10j05_ttaos05: L050 + zx_cf a1.0 + zwj a0.5 + ztta_os a0.5). The xcf-build table is kept at tier_scores_xcf_E957690.json, the wit one at tier_scores_wit_E957624.json, the L050 one at tier_scores_L050_E683.json. The Stein leg (with the flip-stability term) rides full, msma1 and nomsma_stein; nomsma and base carry no Stein leg, so their reads are build-independent.",
+  "full": {
+   "legs": "base + hinge + msma (4 members) + act + stein (Stein-only net, 6 probes, fp32, band + mask-edge readout + cross-scale quadratic and dilation Stein witnesses + the package CNN's flip-stability term)",
+   "server": 0.77286,
+   "sub": 961216,
+   "gpu_s_per_10k": 8057,
+   "cpu_h_per_10k": 69,
+   "source": "server 961216 = the e638/e639 arithmetic arm the bundle reproduces at 0 decision-band swaps (K91, e517_pkgfull_xcfttaos05_s0: run 8057 s); CPU ESTIMATED = L050's 66 h + the witness passes"
+  },
+  "msma1": {
+   "legs": "base + hinge + msma (member s0) + act + stein",
+   "server": null,
+   "sub": null,
+   "gpu_s_per_10k": 4252,
+   "cpu_h_per_10k": 37,
+   "source": "not server-read for this build; runtime = full x (231.3 / 438.3 s per 512 maps, e584_tiergate_xcfttaos05_s0); the same tier of the xcf build (no flip term) read 0.77087 (960640). CPU ESTIMATED"
+  },
+  "nomsma_stein": {
+   "legs": "base + hinge + act + stein",
+   "server": 0.77198,
+   "sub": 961545,
+   "gpu_s_per_10k": 3007,
+   "cpu_h_per_10k": 26,
+   "source": "SERVER 961545 = 0.771978 (10-05, run e586_tierarms_xcftta_s0, claim KC93); runtime = full x (163.6 / 438.3 s per 512 maps, e584_tiergate_xcfttaos05_s0); the same tier of the xcf build read 0.77084 (959336, provisional), of the probe-free pfw build 0.76965 (959325, ~860 s), of the L050 build 0.76504 (957017). CPU ESTIMATED"
+  },
+  "nomsma": {
+   "legs": "base + hinge + act",
+   "server": 0.70668,
+   "sub": 957018,
+   "gpu_s_per_10k": 240,
+   "cpu_h_per_10k": 2.5,
+   "source": "E476 act leg 16 s/10k GPU; E465 base 2.36 h/10k CPU; SERVER 957018 = 0.706678 (10-02, e592; claim K6) -- no Stein leg, so build-independent"
+  },
+  "base": {
+   "legs": "base + hinge",
+   "server": 0.68615,
+   "sub": 930949,
+   "gpu_s_per_10k": 220,
+   "cpu_h_per_10k": 2.36,
+   "source": "E351 k1s6 (0.68615), E465"
+  }
+ },
+ "gates_pre_compliance_lineage": {
+  "note": "gates of the pre-10-07 base lineage (code-path equivalence only; their base constants are superseded)",
+  "keys": [
+   "base_half_A142_best9",
+   "end_to_end_E348_best9_k1s6_full10k",
+   "end_to_end_vs_cached_archive_E348",
+   "hinge_half_O81_k1_lineage"
+  ]
+ },
+ "compliance": {
+  "rebuild": "2026-10-07",
+  "candidate_dir": "runs/e725_combassets_s0/eq9_top3",
+  "provenance": {
+   "source_run": "e725_combassets_s0",
+   "weights_rule": "eq9_top3",
+   "w_active": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "active_columns": [
+    "cnn",
+    "ps",
+    "prior",
+    "cons",
+    "oop5",
+    "oopnu",
+    "b1",
+    "filter",
+    "coh"
+   ],
+   "s": 5.605337903520039,
+   "lift": 38.48973278563903,
+   "hinge_rule": "none",
+   "honest_ind_rate_split_half": 0.0,
+   "fitted_on": "TRAINING maps only (2424 held-out InD maps for s, lift, fis; 25,856 TRAINING maps for thresholds; Phase-1 TRAINING fields at sigma x1.00/1.05/1.10 for the rule filter)",
+   "weights9": [
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594,
+    1.5696591945405594
+   ],
+   "n_rules": 0,
+   "source_run_support": "e719_support_s0",
+   "support_rule": "all 9 columns (no support selection); dead columns per deadcols.py",
+   "combiner": "top3",
+   "source_run_combiner_read": "e724_comb9_s0",
+   "combiner_rule": "comb_scale * best9deploy.COMBS[comb](T9); comb_scale = op_spread(BASE_NULL) / op_spread(comb on 2424 held-out InD TRAINING maps)"
+  },
+  "n_hinge_rules": 0,
+  "lambda": 2.0,
+  "lift": 38.48973278563903
+ }
+}

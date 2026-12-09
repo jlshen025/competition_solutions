@@ -1,0 +1,10 @@
+{
+ "arm": "tier msma1: k1s6 base + 0.85 x w_train x msma(6.16M, member s0 only, K=4 CPU-seeded draws) + the act leg -- runtime tier (1/4 of the full msma cost); member s0 is byte-identical to the full spec's first member",
+ "weight": 0.37610736248460264,
+ "mult": 0.85,
+ "members": [
+  {"ckpt": "msma_e395_msmacap_s0.pt", "ref": "msma_e395_msmacap_s0_kd4o0_ref.npy", "draws": 4, "draw_offset": 0, "asset_dir": "e447_kdpkg_s0/pkg"}
+ ],
+ "source_runs": ["e440_msmakd4_s0/k4"],
+ "provenance": "= scripts/package/fallback_kd1/msma_spec.json (gated E454): weight = w_train of e440_msmakd4_s0/k4 alone (op_spread on 2424 held-out TRAINING InD maps); ref = e440_msmakd4_s0/k4/ref_feat.npy"
+}

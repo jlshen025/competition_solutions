@@ -1,0 +1,41 @@
+{
+ "arm": "compliant_eq9_top3_none",
+ "lambda": 2.0,
+ "lift": 38.48973278563903,
+ "rules": [],
+ "reference_sigma": 0.028098949644016723,
+ "edge_scale_ratios": {
+  "1.0": 0.5972390134700479,
+  "2.0": 0.3675691470358855,
+  "3.0": 0.2848358370619327,
+  "4.0": 0.2414737625851929,
+  "6.0": 0.19474927633577682,
+  "8.0": 0.16880620427713064,
+  "12.0": 0.13907965607350453,
+  "16.0": 0.12144998071924987,
+  "24.0": 0.09991787260174899
+ },
+ "provenance": {
+  "source_run": "e709_compliant_xcf_s0",
+  "weights_rule": "eq",
+  "w_active": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "active_columns": [
+   "cnn",
+   "cons",
+   "b1",
+   "filter",
+   "coh"
+  ],
+  "s": 1.6456938241114292,
+  "lift": 40.12852199498663,
+  "hinge_rule": "none",
+  "honest_ind_rate_split_half": 0.0,
+  "fitted_on": "TRAINING maps only (2424 held-out InD maps for s, lift, fis; 25,856 TRAINING maps for thresholds; Phase-1 TRAINING fields at sigma x1.00/1.05/1.10 for the rule filter)"
+ }
+}

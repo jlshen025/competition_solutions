@@ -1,0 +1,97 @@
+% Body of the method summary, to paste into the organizers' Overleaf template
+% (https://www.overleaf.com/read/kjznzsbzvmvw). Source of every number: WRITEUP_DRAFT.md.
+% Needs: amsmath. Team / author block and the AI-tool disclosure (last section) are the authors' to fill.
+
+\section{Summary}
+We score each weak-lensing map independently with a sum of per-map statistics, each calibrated only on
+in-distribution (InD) training simulations: (i) per-cosmology \emph{profiled} Gaussian $\chi^2$ scores of nine
+summary-statistic families, read by a label-free combiner; (ii) Mahalanobis scores of a regression CNN's internal
+activations; (iii) profiled multi-scale score-matching features; and (iv) a Stein/SURE self-consistency test of a
+denoiser trained at the survey noise level, extended with closed-form Stein witnesses. No constant of the package is
+fitted on evaluation maps. Public score of the submitted package: \textbf{0.76605} (Codabench submission 970479).
+
+\section{Problem structure}
+The metric is the mean TPR over 100 log-spaced FPRs in $[10^{-3}, 0.05]$; it is rank-only and reads the deep InD tail.
+With $\approx$46\% OoD maps in the public set, the FPR $=10^{-3}$ cut sits near overall rank 3048, so the decision band is
+ranks $\approx$2900--3800. InD baryons enter only as a smooth isotropic radial multiplier in Fourier space, so InD
+non-Gaussian structure is rigidly tied to the power spectrum: inconsistency between two-point and higher-order statistics is
+a sharp OoD test. Survey noise destroys Fourier phases above $\ell\approx930$, which is why phase statistics fail here.
+
+\section{Detector}
+All constants are fitted on training realizations 0--231 (with the kit's survey noise, $\sigma=0.02582$); realizations
+232--255 (2424 maps) are held out to set scales. The final score is
+\[
+  s = \mathrm{top3}(z_1,\dots,z_9) + 0.85\,(w_{\rm msma}\,\mathrm{msma} + w_{\rm act}\,\mathrm{act} + w_{\rm st}\,\mathrm{stein}),
+\]
+where each $w$ matches a leg's spread to the base's on the held-out training maps.
+
+\paragraph{Profiled base.} Nine columns, each the minimum over the 101 training cosmologies of a block-diagonal Gaussian
+$\chi^2$ and standardised on held-out InD maps: a matched filter along an alternative-physics direction in $\log C_\ell$,
+a shared-$\theta$ joint minimum, an estimator-disagreement contrast between seven families' cosmology regressions, a CNN
+embedding, a position-dependent power coupling, a power-spectrum $\chi^2$, a cosmology-prior density and two
+parameter-estimate densities. \textbf{top3} = the mean of each map's three largest standardised columns (``any family is
+extreme''). It needs no weights and no labels. $k=3$ is interior on the training-side curve, fixed before any leaderboard read.
+
+\paragraph{CNN activations (act).} Per-stage masked channel moments and Gram statistics of the base's CNN, reduced by PCA
+and scored by a per-cosmology Mahalanobis distance minimised over the training grid.
+
+\paragraph{Multi-scale score matching (msma).} Four independently seeded noise-conditional score U-Nets (6.16M parameters
+each). Per-map score statistics at the survey noise and two higher levels, profiled per cosmology.
+
+\paragraph{Stein self-consistency (stein).} For a denoiser trained at the data's own noise level, Stein's lemma makes
+$Z=(\lVert\hat\varepsilon\rVert^2-\operatorname{tr}J)/P$ zero-mean for InD maps. $\operatorname{tr}J$ uses six Rademacher probes
+seeded from the map's own bytes and central finite differences. The readout is a Mahalanobis distance over 6 Fourier annuli and
+5 mask-edge-distance bins. Because Stein's identity $\mathbb{E}[n\cdot g(u)]=\mathbb{E}[\nabla\!\cdot g(u)]$ holds for
+\emph{any} smooth witness $g$, we add closed-form witnesses with an analytic divergence (one forward pass): linear dilation
+witnesses $g=MPu$ and cross-scale quadratic witnesses $g=MK_b[(K_bu/s_b)(K_cu/s_c)]$ over Gaussian smoothings of 0--4\,px.
+These test whether the InD-trained denoiser is calibrated in the field's peak/void structure without needing Fourier phases.
+Means and covariances come from 16{,}160 training maps.
+
+\section{Compliance}
+Each map's score depends on that map alone. Noise draws and probes are seeded from the map's bytes, and GPU batches are padded
+to a fixed shape. Scoring two test sets in either order gives bit-identical outputs. A map scored alone matches its in-set value
+to $\le 6.4\times10^{-7}$ relative. An audit on 2026-10-07 found that earlier builds' base weights, hull rules and one dose had
+been fitted with label-free computations over the public test maps. The final package replaces each of them with a
+training-defined constant. The candidates were then chosen by a rule pre-registered before any compliant build was scored.
+Allowed evidence: exact leaderboard reads and training-side instruments only. The leaderboard row 961216 (0.77286) is that
+earlier non-compliant build and is \emph{not} the submitted method. Leaderboard reads of whole submissions chose the leg
+dose (0.85), the Stein mix fractions and witness doses, and the final pick. top3 (0.76605) and log-sum-exp (0.76686) were
+inside the measured 0.0014 seed tie band, and top3 had the better training-side breadth.
+
+\section{Results}
+\begin{center}\small
+\begin{tabular}{lcc}
+\hline
+build (training-defined nine-column base) & public score & submission \\
+\hline
+equal weights & 0.76064 & 968719 \\
+$\Sigma^{-1}\mathbf{1}$ weights & 0.74484 & 968720 \\
+\textbf{top3 combiner (submitted)} & \textbf{0.76605} & 970479 \\
+log-sum-exp combiner ($\tau=4$) & 0.76686 & 970496 \\
+top3, no msma leg ($\sim$2.7$\times$ faster) & 0.76145 & 970750 \\
+\hline
+\end{tabular}
+\end{center}
+Development ladder (earlier base): best9 0.666 $\to$ +hinge 0.686 $\to$ +msma 0.702 $\to$ +act 0.713 $\to$ +Stein 0.739
+$\to$ Stein specialist 0.764 $\to$ edge readout 0.767 $\to$ witnesses 0.772. The Stein family carried most of the gain.
+
+\section{Generalisation}
+On 14 synthetic departure families built from held-out InD maps, top3 beats equal weights on mean detection by
+$+0.008$ [0.006, 0.011] and on worst-family detection by $+0.046$ [0.036, 0.060] without raising off-grid InD exceedance.
+Noise-model departures (Student-$t$ noise, $\pm$10--20\% depth variation, correlated noise) are detected at mean TPR
+$\ge 0.9995$. Known exposures: a 5\% error in the noise level costs most of the detection; off-grid InD cosmologies cost
+0.017 mean detection; weak anisotropic shear and shallow compact voids go undetected.
+
+\section{Runtime and reproducibility}
+The package needs numpy and torch only, and every leg runs in deterministic mode. Full tier: $\approx$2.3\,h per 10{,}000
+maps on one L40S. Runtime tiers drop the msma leg ($\approx$50\,min) or more. The ZIP was run with the organizers'
+ingestion program inside their Docker image (python 3.12, torch 2.13) on one L40S with 4 CPUs and 32\,GiB. It completed in
+2\,h\,09\,min and matched the scores uploaded as submission 970479 to $1.2\times10^{-5}$ of their range (fp32
+rounding across torch versions; 0 changes to the top-$K$ set at $K=2900$, 3048, 3312). On the final-evaluation
+Codabench page the same package (submission 985927) scored 0.76607.
+
+\section{Use of AI tools}
+All decisions were made by the human author. These include the choice of methods, the evaluation and selection rules,
+the compliance rulings and the choice of the final submission. An AI coding agent (Anthropic's Claude, used through
+Claude Code) did the data preprocessing and the coding work: it implemented the feature extractors, detectors and
+networks, and it packaged the model for submission.
